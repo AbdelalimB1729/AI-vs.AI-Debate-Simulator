@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI vs. AI Debate Simulator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .main-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        .form-control, .form-select {
+            border-radius: 10px;
+            border: 2px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+        .btn-primary {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border: none;
+            border-radius: 10px;
+            padding: 12px 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+        .header-icon {
+            font-size: 3rem;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid min-vh-100 d-flex align-items-center justify-content-center py-5">
+        <div class="row justify-content-center w-100">
+            <div class="col-lg-8 col-xl-6">
+                <div class="main-container p-5">
+                    <!-- Header -->
+                    <div class="text-center mb-5">
+                        <div class="header-icon mb-3">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h1 class="display-4 fw-bold text-dark mb-2">AI vs. AI Debate Simulator</h1>
+                        <p class="lead text-muted">Watch artificial intelligences engage in compelling debates on any topic</p>
+                    </div>
+
+                    <!-- Debate Setup Form -->
+                    <form id="debateForm" class="needs-validation" novalidate>
+                        <div class="row g-4">
+                            <!-- Debate Topic -->
+                            <div class="col-12">
+                                <label for="topic" class="form-label fw-semibold">
+                                    <i class="fas fa-comments me-2"></i>Debate Topic
+                                </label>
+                                <input type="text" class="form-control form-control-lg" id="topic" name="topic" 
+                                       placeholder="e.g., Should artificial intelligence be regulated?" required>
+                                <div class="invalid-feedback">
+                                    Please provide a debate topic.
+                                </div>
+                            </div>
+
+                            <!-- Number of Rounds -->
+                            <div class="col-md-6">
+                                <label for="rounds" class="form-label fw-semibold">
+                                    <i class="fas fa-sync-alt me-2"></i>Number of Rounds
+                                </label>
+                                <select class="form-select form-select-lg" id="rounds" name="rounds" required>
+                                    <option value="">Choose rounds...</option>
+                                    <option value="3">3 Rounds</option>
+                                    <option value="5">5 Rounds</option>
+                                    <option value="7">7 Rounds</option>
+                                    <option value="10">10 Rounds</option>
+                                </select>
+                                <div class="invalid-feedback">
+                                    Please select the number of rounds.
+                                </div>
+                            </div>
+
+                            <!-- AI Model -->
+                            <div class="col-md-6">
+                                <label for="model" class="form-label fw-semibold">
+                                    <i class="fas fa-brain me-2"></i>AI Model
+                                </label>
+                                <select class="form-select form-select-lg" id="model" name="model" required>
+                                    <option value="">Choose model...</option>
+                                    <% models.forEach(function(model) { %>
+                                        <option value="<%= model.id %>"><%= model.name %></option>
+                                    <% }); %>
+                                </select>
+                                <div class="invalid-feedback">
+                                    Please select an AI model.
+                                </div>
+                            </div>
+
+                            <!-- AI #1 Personality -->
+                            <div class="col-md-6">
+                                <label for="ai1Personality" class="form-label fw-semibold">
+                                    <i class="fas fa-user-tie me-2"></i>AI #1 Personality (Supports)
+                                </label>
+                                <select class="form-select form-select-lg" id="ai1Personality" name="ai1Personality" required>
+                                    <option value="">Choose personality...</option>
+                                    <% personalities.forEach(function(personality) { %>
+                                        <option value="<%= personality %>"><%= personality %></option>
+                                    <% }); %>
+                                </select>
+                                <div class="invalid-feedback">
+                                    Please select AI #1 personality.
+                                </div>
+                            </div>
+
+                            <!-- AI #2 Personality -->
+                            <div class="col-md-6">
+                                <label for="ai2Personality" class="form-label fw-semibold">
+                                    <i class="fas fa-user-graduate me-2"></i>AI #2 Personality (Opposes)
+                                </label>
+                                <select class="form-select form-select-lg" id="ai2Personality" name="ai2Personality" required>
+                                    <option value="">Choose personality...</option>
+                                    <% personalities.forEach(function(personality) { %>
+                                        <option value="<%= personality %>"><%= personality %></option>
+                                    <% }); %>
+                                </select>
+                                <div class="invalid-feedback">
+                                    Please select AI #2 personality.
+                                </div>
+                            </div>
+
+                            <!-- Start Button -->
+                            <div class="col-12 text-center mt-4">
+                                <button type="submit" class="btn btn-primary btn-lg px-5 py-3">
+                                    <i class="fas fa-play me-2"></i>Start Debate
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- Loading Modal -->
+                    <div class="modal fade" id="loadingModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content">
+                                <div class="modal-body text-center p-5">
+                                    <div class="spinner-border text-primary mb-3" role="status">
+                                        <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                    <h5 class="mb-2">Starting Debate...</h5>
+                                    <p class="text-muted">Please wait while we initialize the AI participants</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Form validation and submission
+        document.getElementById('debateForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            if (!this.checkValidity()) {
+                e.stopPropagation();
+                this.classList.add('was-validated');
+                return;
+            }
+
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData.entries());
+            
+            // Show loading modal
+            const loadingModal = new bootstrap.Modal(document.getElementById('loadingModal'));
+            loadingModal.show();
+
+            try {
+                const response = await fetch('/debate/start', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+                
+                if (result.success) {
+                    // Redirect to debate page
+                    window.location.href = `/debate/${result.debateId}`;
+                } else {
+                    alert('Error: ' + (result.error || 'Failed to start debate'));
+                    loadingModal.hide();
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error: Failed to start debate. Please check your OpenRouter API key.');
+                loadingModal.hide();
+            }
+        });
+
+        // Prevent same personality selection
+        document.getElementById('ai1Personality').addEventListener('change', function() {
+            const ai2Select = document.getElementById('ai2Personality');
+            if (this.value === ai2Select.value && this.value !== '') {
+                ai2Select.value = '';
+            }
+        });
+
+        document.getElementById('ai2Personality').addEventListener('change', function() {
+            const ai1Select = document.getElementById('ai1Personality');
+            if (this.value === ai1Select.value && this.value !== '') {
+                ai1Select.value = '';
+            }
+        });
+    </script>
+</body>
+</html>
